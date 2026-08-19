@@ -25,6 +25,8 @@ class TestFactorialCalculation(unittest.TestCase):
         cls.driver.quit()
 
     def test_factorial_calculation(self):
+        # Expose the driver as an instance attribute for optional failure analysis.
+        self.driver = type(self).driver
         main_page = MainPage(self.driver)
 
         # Open the web application

@@ -1,4 +1,6 @@
 from selenium import webdriver
+from selenium.webdriver.chrome.service import Service as ChromeService
+from selenium.webdriver.firefox.service import Service as FirefoxService
 
 
 class Driver:
@@ -16,34 +18,40 @@ class Driver:
 
     def _create_chrome_driver(self):
         options = webdriver.ChromeOptions()
-        # Add any desired options to the options object
 
-        # Example option: Headless mode
-        # options.add_argument('--headless')
-
-        options.add_experimental_option('excludeSwitches', ['enable-automation'])
-        options.add_experimental_option('useAutomationExtension', False)
+        options.add_experimental_option(
+            'excludeSwitches',
+            ['enable-automation']
+        )
+        options.add_experimental_option(
+            'useAutomationExtension',
+            False
+        )
         options.add_argument("--disable-blink-features=AutomationControlled")
         options.add_argument("--disable-infobars")
         options.add_argument("--disable-notifications")
         options.add_argument("--disable-extensions")
         options.add_argument("--no-sandbox")
 
-        driver = webdriver.Chrome(executable_path=self.driver_path, options=options)
+        service = ChromeService(executable_path=self.driver_path)
+
+        driver = webdriver.Chrome(
+            service=service,
+            options=options
+        )
+
         driver.maximize_window()
         return driver
 
     def _create_firefox_driver(self):
         options = webdriver.FirefoxOptions()
-        # Add any desired options to the options object
 
-        # Example option: Headless mode
-        # options.headless = True
+        service = FirefoxService(executable_path=self.driver_path)
 
-        # Disable browser automation message
-        options.add_experimental_option('excludeSwitches', ['enable-automation'])
-        options.add_experimental_option('useAutomationExtension', False)
+        driver = webdriver.Firefox(
+            service=service,
+            options=options
+        )
 
-        driver = webdriver.Firefox(executable_path=self.driver_path, options=options)
         driver.maximize_window()
         return driver
